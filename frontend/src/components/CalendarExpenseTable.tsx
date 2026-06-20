@@ -5,7 +5,6 @@
 import React, { useState } from "react";
 import { Expense, ExpenseFormData } from "../types";
 import { formatCurrency, formatDate } from "../utils/expenseUtils";
-import { getCategoryEmoji } from "../constants/categoryEmojis";
 import { COLORS } from "../constants/colors";
 import { Button, Modal, Pagination } from "../vibes";
 import { ExpenseForm } from "./ExpenseForm.tsx";
@@ -123,6 +122,7 @@ export function CalendarExpenseTable({
         <thead style={theadStyle}>
           <tr>
             <th style={thStyle}>Date</th>
+            <th style={thStyle}>Payer Name</th>
             <th style={thStyle}>Description</th>
             <th style={thStyle}>Category</th>
             <th style={thStyle}>Amount</th>
@@ -133,6 +133,7 @@ export function CalendarExpenseTable({
           {currentExpenses.map((expense) => (
             <tr key={expense.id}>
               <td style={tdStyle}>{formatDate(new Date(expense.date))}</td>
+              <td style={tdStyle}>{expense.payer_name}</td>
               <td style={tdStyle}>{expense.description}</td>
               <td style={tdStyle}>
                 <span
@@ -142,8 +143,8 @@ export function CalendarExpenseTable({
                     gap: "0.5rem",
                   }}
                 >
-                  <span>{getCategoryEmoji(expense.category)}</span>
-                  <span>{expense.category}</span>
+                  <span>{expense.category.emoji_icon}</span>
+                  <span>{expense.category.name}</span>
                 </span>
               </td>
               <td style={{ ...tdStyle, textAlign: "left", fontWeight: 600 }}>
@@ -189,6 +190,7 @@ export function CalendarExpenseTable({
         {editingExpense && (
           <ExpenseForm
             initialData={{
+              payer_name: editingExpense.payer_name,
               amount: editingExpense.amount.toString(),
               description: editingExpense.description,
               category: editingExpense.category,

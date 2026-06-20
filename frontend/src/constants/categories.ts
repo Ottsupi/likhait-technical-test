@@ -2,17 +2,10 @@
  * Expense category constants
  */
 
-export const EXPENSE_CATEGORIES = [
-  "Food",
-  "Transportation",
-  "Entertainment",
-  "Shopping",
-  "Bills",
-  "Healthcare",
-  "Education",
-  "Travel",
-  "Personal",
-  "Other",
-] as const;
+import { Category } from "../types";
 
-export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
+export const uncategorized: Category = {
+  id: 0,
+  name: "Uncategorized",
+  emoji_icon: "?",
+}
