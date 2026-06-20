@@ -3,7 +3,7 @@
  */
 
 import { useState } from "react";
-import { Category, ExpenseFormData } from "../types";
+import { ExpenseFormData } from "../types";
 import { formatDate } from "../utils/expenseUtils";
 import { uncategorized } from "../constants/categories";
 
@@ -17,17 +17,12 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     payer_name: initialData?.payer_name || "",
     amount: initialData?.amount || "",
     description: initialData?.description || "",
-    category: initialData?.category || uncategorized,
+    category_id: initialData?.category_id || uncategorized.id,
     date: initialData?.date || formatDate(new Date()),
   });
 
   const [errors, setErrors] = useState<Partial<ExpenseFormData>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const errorCategory: Category = {
-    id: 0,
-    name: "Category is required",
-    emoji_icon: "",
-  }
 
   const handleChange = (field: keyof ExpenseFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -53,8 +48,8 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     }
 
     // Needs validation pattern refactoring to return an error string
-    if (!formData.category || formData.category == uncategorized) {
-      newErrors.category = uncategorized;
+    if (!formData.category_id || formData.category_id == uncategorized.id) {
+      newErrors.category_id = uncategorized.id;
     }
 
     if (!formData.date) {
@@ -67,7 +62,6 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
 
     if (!validateForm()) {
       return;
@@ -81,7 +75,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
         payer_name: "",
         amount: "",
         description: "",
-        category: errorCategory,
+        category_id: uncategorized.id,
         date: formatDate(new Date()),
       });
       setErrors({});
@@ -97,7 +91,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       payer_name: initialData?.payer_name || "",
       amount: initialData?.amount || "",
       description: initialData?.description || "",
-      category: initialData?.category || uncategorized,
+      category_id: initialData?.category_id || uncategorized.id,
       date: initialData?.date || formatDate(new Date()),
     });
     setErrors({});

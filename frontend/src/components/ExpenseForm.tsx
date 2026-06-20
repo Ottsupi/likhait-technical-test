@@ -82,10 +82,10 @@ export function ExpenseForm({
           value: String(category.id),
           label: `${category.emoji_icon} ${category.name}`,
         }))}
-        value={formData.category.name}
-        onChange={(e) => handleChange("category", e.target.value)}
+        value={formData.category_id}
+        onChange={(e) => handleChange("category_id", e.target.value)}
         // Why is this nullable?
-        error={errors.category?.name}
+        error={errors.category_id?.toString()}
         disabled={isLoadingCategories}
         fullWidth
         required
