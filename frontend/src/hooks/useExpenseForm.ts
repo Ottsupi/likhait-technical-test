@@ -3,7 +3,7 @@
  */
 
 import { useState } from "react";
-import { ExpenseFormData } from "../types";
+import { Category, ExpenseFormData } from "../types";
 import { formatDate } from "../utils/expenseUtils";
 
 interface UseExpenseFormProps {
@@ -16,12 +16,17 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     payer_name: initialData?.payer_name || "",
     amount: initialData?.amount || "",
     description: initialData?.description || "",
-    category: initialData?.category || "",
+    category: initialData?.category,
     date: initialData?.date || formatDate(new Date()),
   });
 
   const [errors, setErrors] = useState<Partial<ExpenseFormData>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const errorCategory: Category = {
+    id: 0,
+    name: "Category is required",
+    emoji_icon: "",
+  }
 
   const handleChange = (field: keyof ExpenseFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -46,8 +51,9 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       newErrors.description = "Description is required";
     }
 
+
     if (!formData.category) {
-      newErrors.category = "Category is required";
+      newErrors.category = errorCategory;
     }
 
     if (!formData.date) {
@@ -74,7 +80,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
         payer_name: "",
         amount: "",
         description: "",
-        category: "",
+        category: errorCategory,
         date: formatDate(new Date()),
       });
       setErrors({});
@@ -90,7 +96,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       payer_name: initialData?.payer_name || "",
       amount: initialData?.amount || "",
       description: initialData?.description || "",
-      category: initialData?.category || "",
+      category: initialData?.category,
       date: initialData?.date || formatDate(new Date()),
     });
     setErrors({});

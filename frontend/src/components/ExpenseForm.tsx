@@ -83,9 +83,9 @@ export function ExpenseForm({
       <SelectBox
         label="Category"
         options={categoryOptions}
-        value={formData.category}
+        value={formData.category?.name}
         onChange={(e) => handleChange("category", e.target.value)}
-        error={errors.category}
+        error={errors.category?.name}
         fullWidth
         required
       />

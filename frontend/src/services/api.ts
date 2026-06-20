@@ -52,7 +52,7 @@ export async function fetchCategories(): Promise<
 export async function createExpense(data: ExpenseFormData): Promise<Expense> {
   // Convert category name to category_id
   const categories = await fetchCategories();
-  const category = categories.find((c) => c.name === data.category);
+  const category = categories.find((c) => c.name === data.category?.name);
 
   const expenseData = {
     payer_name: data.payer_name,
