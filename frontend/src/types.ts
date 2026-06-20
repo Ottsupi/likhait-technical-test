@@ -23,7 +23,7 @@ export interface ExpenseFormData {
   payer_name: string;
   amount: string;
   description: string;
-  category: Category | undefined;
+  category: Category;
   date: string;
 }
 

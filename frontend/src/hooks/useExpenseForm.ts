@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { Category, ExpenseFormData } from "../types";
 import { formatDate } from "../utils/expenseUtils";
+import { uncategorized } from "../constants/categories";
 
 interface UseExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -16,7 +17,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     payer_name: initialData?.payer_name || "",
     amount: initialData?.amount || "",
     description: initialData?.description || "",
-    category: initialData?.category,
+    category: initialData?.category || uncategorized,
     date: initialData?.date || formatDate(new Date()),
   });
 
@@ -51,9 +52,9 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       newErrors.description = "Description is required";
     }
 
-
-    if (!formData.category) {
-      newErrors.category = errorCategory;
+    // Needs validation pattern refactoring to return an error string
+    if (!formData.category || formData.category == uncategorized) {
+      newErrors.category = uncategorized;
     }
 
     if (!formData.date) {
@@ -96,7 +97,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       payer_name: initialData?.payer_name || "",
       amount: initialData?.amount || "",
       description: initialData?.description || "",
-      category: initialData?.category,
+      category: initialData?.category || uncategorized,
       date: initialData?.date || formatDate(new Date()),
     });
     setErrors({});

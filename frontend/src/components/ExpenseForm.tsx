@@ -4,9 +4,9 @@
 
 import React from "react";
 import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
+import { useCategoryOptions } from "../hooks/useCategoryOptions";
 
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -21,6 +21,7 @@ export function ExpenseForm({
   onCancel,
   submitLabel = "Add Expense",
 }: ExpenseFormProps) {
+  const { categoryOptions, isLoading: isLoadingCategories } = useCategoryOptions();
   const { formData, errors, isSubmitting, handleChange, handleSubmit } =
     useExpenseForm({
       initialData,
@@ -38,11 +39,6 @@ export function ExpenseForm({
     gap: "0.5rem",
     marginTop: "0.5rem",
   };
-
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
-    value: category,
-    label: category,
-  }));
 
   return (
     <form onSubmit={handleSubmit} style={formStyle}>
@@ -81,11 +77,16 @@ export function ExpenseForm({
       />
 
       <SelectBox
-        label="Category"
-        options={categoryOptions}
-        value={formData.category?.name}
+        label={isLoadingCategories ? "Loading categories..." : "Category"}
+        options={categoryOptions.map((category) => ({
+          value: String(category.id),
+          label: `${category.emoji_icon} ${category.name}`,
+        }))}
+        value={formData.category.name}
         onChange={(e) => handleChange("category", e.target.value)}
+        // Why is this nullable?
         error={errors.category?.name}
+        disabled={isLoadingCategories}
         fullWidth
         required
       />
