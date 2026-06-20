@@ -6,6 +6,7 @@
 
 # Ignore bundler config.
 /.bundle
+/backend/vendor/*
 
 # Ignore all logfiles and tempfiles.
 /backend/log/*
