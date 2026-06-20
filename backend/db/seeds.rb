@@ -111,6 +111,19 @@ expense_templates = {
   ]
 }
 
+payer_name_templates = [
+  'Captain Kathryn Janeway',
+  'Commander Chakotay',
+  'Lieutenant Commander Tuvok',
+  'Lieutenant Thomas Eugene Paris',
+  'Lieutenant B\'Elanna Torres',
+  'Ensign Harry Kim',
+  'The Doctor',
+  'Neelix',
+  'Kes',
+  'Seven of Nine'
+]
+
 # Start date: January 1, 2024
 # End date: February 18, 2026
 start_date = Date.new(2024, 1, 1)
@@ -146,10 +159,10 @@ while current_date <= end_date
         amount: amount,
         category: category,
         date: current_date,
+        payer_name: payer_name_templates.sample,
         created_at: current_date,
         updated_at: current_date
       )
-
       expense_count += 1
 
       # Print progress every 100 expenses
